@@ -116,11 +116,11 @@
             end_date: endDate
         };
 
-        if (tg.initData) {
-            tg.sendData(JSON.stringify(requestData));
-        } else {
-            message.textContent =
-                "Preview mode: open this form through your Telegram bot to submit.";
+        if (tg && typeof tg.sendData === "function") {
+    tg.sendData(JSON.stringify(requestData));
+} else {
+    message.textContent = "Preview mode: open this form through your Telegram bot to submit.";
+}
         }
     });
 </script>
