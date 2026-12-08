@@ -116,10 +116,21 @@
             end_date: endDate
         };
 
-        if (tg && typeof tg.sendData === "function") {
-    tg.sendData(JSON.stringify(requestData));
+       message.textContent = "Sending request to Telegram...";
+
+if (window.Telegram &&
+    window.Telegram.WebApp &&
+    typeof window.Telegram.WebApp.sendData === "function") {
+
+    message.textContent = "Sending data...";
+
+    window.Telegram.WebApp.sendData(
+        JSON.stringify(requestData)
+    );
+
 } else {
-    message.textContent = "Preview mode: open this form through your Telegram bot to submit.";
+    message.textContent =
+        "ERROR: Telegram Web App is not available.";
 }
         }
     });
