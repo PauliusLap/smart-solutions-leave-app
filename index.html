@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Solutions - Leave Request</title>
+
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: var(--tg-theme-bg-color, #f4f6f8);
+            color: var(--tg-theme-text-color, #222);
+            padding: 20px;
+            margin: 0;
+        }
+
+        .container {
+            max-width: 450px;
+            margin: 20px auto;
+            padding: 24px;
+            border-radius: 16px;
+            background: var(--tg-theme-secondary-bg-color, white);
+        }
+
+        h2 {
+            margin-top: 0;
+        }
+
+        label {
+            display: block;
+            margin-top: 18px;
+            margin-bottom: 7px;
+            font-weight: bold;
+        }
+
+        select, input, button {
+            box-sizing: border-box;
+            width: 100%;
+            padding: 13px;
+            border-radius: 9px;
+            font-size: 16px;
+        }
+
+        select, input {
+            border: 1px solid #bbb;
+            background: var(--tg-theme-bg-color, white);
+            color: var(--tg-theme-text-color, #222);
+        }
+
+        button {
+            margin-top: 25px;
+            border: none;
+            background: var(--tg-theme-button-color, #2481cc);
+            color: var(--tg-theme-button-text-color, white);
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        #message {
+            margin-top: 15px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+    <h2>Smart Solutions</h2>
+    <p>Submit your employee leave request.</p>
+
+    <form id="leaveForm">
+        <label for="leaveType">Leave type</label>
+        <select id="leaveType" required>
+            <option value="Annual Leave">Annual Leave</option>
+            <option value="Sick Leave">Sick Leave</option>
+            <option value="Unpaid Leave">Unpaid Leave</option>
+        </select>
+
+        <label for="startDate">Start date</label>
+        <input type="date" id="startDate" required>
+
+        <label for="endDate">End date</label>
+        <input type="date" id="endDate" required>
+
+        <button type="submit">Submit Request</button>
+    </form>
+
+    <p id="message"></p>
+</div>
+
+<script>
+    const tg = window.Telegram.WebApp;
+    tg.ready();
+    tg.expand();
+
+    document.getElementById("leaveForm").addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        const leaveType = document.getElementById("leaveType").value;
+        const startDate = document.getElementById("startDate").value;
+        const endDate = document.getElementById("endDate").value;
+        const message = document.getElementById("message");
+
+        if (startDate > endDate) {
+            message.textContent = "End date cannot be before start date.";
+            return;
+        }
+
+        const requestData = {
+            action: "leave_request",
+            leave_type: leaveType,
+            start_date: startDate,
+            end_date: endDate
+        };
+
+        if (tg.initData) {
+            tg.sendData(JSON.stringify(requestData));
+        } else {
+            message.textContent =
+                "Preview mode: open this form through your Telegram bot to submit.";
+        }
+    });
+</script>
+</body>
+</html>
